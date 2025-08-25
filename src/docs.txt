@@ -39,9 +39,9 @@ STEP 7: SOCIAL LINKS
 Three places to update:
 
 A) Hero section (around line 160):
-   - GitHub: https://github.com/yourusername
-   - LinkedIn: https://linkedin.com/in/yourprofile  
-   - Twitter: https://twitter.com/yourhandle
+   - GitHub: https://github.com/Aileeeeee
+   - LinkedIn: www.linkedin.com/in/onyinyechinichole-onuigbo-555562318 
+   - Twitter: https://x.com/HanNielle10
 
 B) Contact section (around line 340):
    - Update email display

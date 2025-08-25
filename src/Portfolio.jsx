@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronDown, Mail, Code, Shield, Zap, Users, CheckCircle, ArrowRight, Menu, Sun, Moon, X } from 'lucide-react';
-import image from './assets/avatar.jpg';
+import image from './assets/avatar.png';
 import { toast } from 'sonner'
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
-import {  FaXTwitter } from 'react-icons/fa6';
+import { FaGithub, FaLink, FaLinkedin } from 'react-icons/fa';
+import { FaXTwitter } from 'react-icons/fa6';
 
 const Portfolio = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -36,110 +36,110 @@ const Portfolio = () => {
         });
     };
 
-    
-    
-    const myemail ='mrlite402@gmail.com';
-    const myname ='Bethel Nnadi'
-    const acronym ='BN'
-    
-    
+
+
+    const myemail = 'NicholeOnuigbo@gmail.com';
+    const myname = 'Onyinyechi Nichole Onuigbo';
+    const acronym = 'O.N.O';
+
+
     const handleSubmit = (e, preferredMethod = null) => {
-    e.preventDefault();
-    const { name, email, subject, message } = formData;
+        e.preventDefault();
+        const { name, email, subject, message } = formData;
 
-    if (!name || !email || !subject || !message) {
-        toast.error('Please fill in all fields');
-        return;
-    }
+        if (!name || !email || !subject || !message) {
+            toast.error('Please fill in all fields');
+            return;
+        }
 
-    // Enhanced device detection
-    const getDeviceInfo = () => {
-        const userAgent = navigator.userAgent.toLowerCase();
-        const isMobile = /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini/i.test(userAgent) ||
-                         (navigator.maxTouchPoints && navigator.maxTouchPoints > 2);
-        const isTablet = /ipad|android(?!.*mobile)/i.test(userAgent);
-        const isIOS = /iphone|ipad|ipod/i.test(userAgent);
-        const isAndroid = /android/i.test(userAgent);
-        
-        return { isMobile, isTablet, isIOS, isAndroid };
-    };
+        // Enhanced device detection
+        const getDeviceInfo = () => {
+            const userAgent = navigator.userAgent.toLowerCase();
+            const isMobile = /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini/i.test(userAgent) ||
+                (navigator.maxTouchPoints && navigator.maxTouchPoints > 2);
+            const isTablet = /ipad|android(?!.*mobile)/i.test(userAgent);
+            const isIOS = /iphone|ipad|ipod/i.test(userAgent);
+            const isAndroid = /android/i.test(userAgent);
 
-    const deviceInfo = getDeviceInfo();
-    const emailBody = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
-    
-    const openMailto = () => {
-        const mailtoUrl = `mailto:${myemail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
-        window.location.href = mailtoUrl;
-        return 'Opening your default mail app...';
-    };
+            return { isMobile, isTablet, isIOS, isAndroid };
+        };
 
-    const openGmail = () => {
-        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${myemail}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
-        window.open(gmailUrl, '_blank');
-        return 'Gmail opened in new tab!';
-    };
+        const deviceInfo = getDeviceInfo();
+        const emailBody = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
 
-    try {
-        let message = '';
-        
-        // Use preferred method if specified, otherwise use device-based logic
-        if (preferredMethod === 'gmail') {
-            message = openGmail();
-        } else if (preferredMethod === 'mailto') {
-            message = openMailto();
-        } else {
-            // Auto-detect based on device
-            if (deviceInfo.isMobile && !deviceInfo.isTablet) {
-                // Mobile phones: prefer native mail app
+        const openMailto = () => {
+            const mailtoUrl = `mailto:${myemail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+            window.location.href = mailtoUrl;
+            return 'Opening your default mail app...';
+        };
+
+        const openGmail = () => {
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${myemail}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+            window.open(gmailUrl, 'blank');
+            return 'Gmail opened in new tab!';
+        };
+
+        try {
+            let message = '';
+
+            // Use preferred method if specified, otherwise use device-based logic
+            if (preferredMethod === 'gmail') {
+                message = openGmail();
+            } else if (preferredMethod === 'mailto') {
                 message = openMailto();
             } else {
-                // Desktop and tablets: prefer Gmail web
-                message = openGmail();
+                // Auto-detect based on device
+                if (deviceInfo.isMobile && !deviceInfo.isTablet) {
+                    // Mobile phones: prefer native mail app
+                    message = openMailto();
+                } else {
+                    // Desktop and tablets: prefer Gmail web
+                    message = openGmail();
+                }
             }
-        }
-        
-        toast.success(message);
-        
-        // Clear form after successful attempt
-        setFormData({
-            name: '',
-            email: '',
-            subject: '',
-            message: ''
-        });
-    } catch (error) {
-        console.error('Primary method failed:', error);
-        
-        // Intelligent fallback
-        try {
-            let fallbackMessage = '';
-            
-            if (preferredMethod === 'gmail' || (!deviceInfo.isMobile || deviceInfo.isTablet)) {
-                // If Gmail failed or we're on desktop/tablet, try mailto
-                fallbackMessage = openMailto();
-            } else {
-                // If mailto failed or we're on mobile, try Gmail
-                fallbackMessage = openGmail();
-            }
-            
-            toast.success(fallbackMessage);
-        } catch (fallbackError) {
-            console.error('Fallback method also failed:', fallbackError);
-            
-            // Final fallback: show contact information
-            const contactInfo = 'mrlite402@gmail.com';
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(contactInfo).then(() => {
-                    toast.error('Email clients unavailable. Email address copied to clipboard!');
-                }).catch(() => {
+
+            toast.success(message);
+
+            // Clear form after successful attempt
+            setFormData({
+                name: '',
+                email: '',
+                subject: '',
+                message: ''
+            });
+        } catch (error) {
+            console.error('Primary method failed:', error);
+
+            // Intelligent fallback
+            try {
+                let fallbackMessage = '';
+
+                if (preferredMethod === 'gmail' || (!deviceInfo.isMobile || deviceInfo.isTablet)) {
+                    // If Gmail failed or we're on desktop/tablet, try mailto
+                    fallbackMessage = openMailto();
+                } else {
+                    // If mailto failed or we're on mobile, try Gmail
+                    fallbackMessage = openGmail();
+                }
+
+                toast.success(fallbackMessage);
+            } catch (fallbackError) {
+                console.error('Fallback method also failed:', fallbackError);
+
+                // Final fallback: show contact information
+                const contactInfo = 'mrlite402@gmail.com';
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(contactInfo).then(() => {
+                        toast.error('Email clients unavailable. Email address copied to clipboard!');
+                    }).catch(() => {
+                        toast.error(`Email clients unavailable. Please contact: ${contactInfo}`);
+                    });
+                } else {
                     toast.error(`Email clients unavailable. Please contact: ${contactInfo}`);
-                });
-            } else {
-                toast.error(`Email clients unavailable. Please contact: ${contactInfo}`);
+                }
             }
         }
-    }
-};
+    };
 
 
     const hoverColor = isDarkMode ? 'hover:text-gray-300' : 'hover:text-gray-700';
@@ -151,41 +151,31 @@ const Portfolio = () => {
 
     const projects = [
         {
-            title: "DeFi Yield Farming Protocol",
-            description: "Built a smart contract system for automated yield farming with multi-token support and compound rewards.",
-            tech: ["Solidity", "OpenZeppelin", "Hardhat", "Ethers.js"],
-            features: ["Auto-compounding rewards", "Multi-token staking", "Emergency withdraw", "Time-locked contracts"],
-            github: "https://github.com",
-            demo: "https://demo.com",
-            status: "Live on Mainnet"
+            title: "ERC-20 Token Faucet",
+            description: "Developed and deployed an ERC-20 faucet dApp that allows users to mint and claim test tokens for development and testing purposes.",
+            tech: ["Solidity", "OpenZeppelin", "Hardhat", "Ethers.js", "React"],
+            features: [
+                "Mint ERC-20 test tokens",
+                "Faucet claim function with limits",
+                "Smart contract deployment via Hardhat",
+                "Frontend integration with wallet connect"
+            ],
+            github: "https://github.com/Aileeeeee/mytoken-dapp",
+            demo: "https://mytoken-dapp.vercel.app/",
+            status: "Deployed on Testnet"
         },
-        {
-            title: "NFT Marketplace Contract",
-            description: "Developed a gas-optimized NFT marketplace with royalty distribution and batch minting capabilities.",
-            tech: ["Solidity", "ERC-721", "IPFS", "React"],
-            features: ["Royalty management", "Batch operations", "Lazy minting", "Upgradeable proxy"],
-            github: "https://github.com",
-            demo: "https://demo.com",
-            status: "In Development"
-        },
-        {
-            title: "Multi-Sig Wallet System",
-            description: "Created a secure multi-signature wallet with role-based access and transaction queuing system.",
-            tech: ["Solidity", "Gnosis Safe", "Web3.js", "TypeScript"],
-            features: ["M-of-N signatures", "Role management", "Transaction queuing", "Gas optimization"],
-            github: "https://github.com",
-            demo: "https://demo.com",
-            status: "Audited"
-        }
+
     ];
 
     const skills = [
-        { name: "Solidity", level: 85, category: "Smart Contracts" },
-        { name: "Hardhat/Foundry", level: 80, category: "Development" },
-        { name: "Web3.js/Ethers.js", level: 90, category: "Integration" },
-        { name: "OpenZeppelin", level: 85, category: "Security" },
-        { name: "React/Next.js", level: 88, category: "Frontend" },
-        { name: "Node.js", level: 82, category: "Backend" }
+        { name: "Solidity", level: 55, category: "Smart Contracts" },
+        { name: "Hardhat", level: 50, category: "Development" },
+        { name: "Ethers.js", level: 45, category: "Integration" },
+        { name: "OpenZeppelin", level: 40, category: "Security" },
+        { name: "React", level: 50, category: "Frontend" },
+        { name: "Node.js", level: 35, category: "Backend" },
+        { name: "Git/GitHub", level: 45, category: "Collaboration" },
+        { name: "Blockchain Basics", level: 60, category: "Fundamentals" }
     ];
 
     const services = [
@@ -319,13 +309,13 @@ const Portfolio = () => {
 
                         {/* Social Links */}
                         <div className="flex justify-center space-x-8">
-                            <a href="#" className={`${textMuted} hover:text-gray-600 transition-all duration-300 hover:scale-125`}>
+                            <a target='blank' href="https://github.com/Aileeeeee" className={`${textMuted} hover:text-gray-600 transition-all duration-300 hover:scale-125`}>
                                 <FaGithub className="w-8 h-8" />
                             </a>
-                            <a href="#" className={`${textMuted} hover:text-gray-600 transition-all duration-300 hover:scale-125`}>
+                            <a target='blank' href="www.linkedin.com/in/onyinyechinichole-onuigbo-555562318" className={`${textMuted} hover:text-gray-600 transition-all duration-300 hover:scale-125`}>
                                 <FaLinkedin className="w-8 h-8" />
                             </a>
-                            <a href="#" className={`${textMuted} hover:text-gray-600 transition-all duration-300 hover:scale-125`}>
+                            <a target='blank' href="https://x.com/HanNielle10" className={`${textMuted} hover:text-gray-600 transition-all duration-300 hover:scale-125`}>
                                 <FaXTwitter className="w-8 h-8" />
                             </a>
                         </div>
@@ -348,14 +338,18 @@ const Portfolio = () => {
                         <div className="grid lg:grid-cols-2 gap-16 items-center">
                             <div>
                                 <p className={`text-lg ${textSecondary} mb-6 leading-relaxed`}>
-                                I'm a passionate Web3 developer specializing in smart contract development and DeFi protocols.
-                                    With a strong foundation in Solidity and blockchain architecture, I create secure, gas-efficient
-                                    smart contracts that power the next generation of decentralized applications.
+                                    I am a blockchain developer with a rooted passion for healthcare technology ,
+                                    and a growing interest in building solutions that are both practical and
+                                    impactful. Over the past three months, I have been actively engaged in a
+                                    blockchain training program,gaining hands-on experience in writing smart
+                                    contracts, testing with Hardhat, and deploying to test networks.
                                 </p>
                                 <p className={`text-lg ${textSecondary} mb-10 leading-relaxed`}>
-                                    My journey in blockchain development has equipped me with deep understanding of consensus mechanisms,
-                                    tokenomics, and security best practices. I'm committed to building trustless systems that
-                                    democratize finance and create new economic opportunities.
+                                    My focus has been on understanding how decentralized applications operate end-to-end,
+                                    from smart contract logic in Solidity to frontend integration with Ethers.js and React.
+                                    I enjoy working with different tools, documenting my progress, and sharing what I build.
+                                    My long-term goal is to create blockchain solutions that are not only technically sound
+                                    but also meaningful in advancing healthcare and other real-world applications.
                                 </p>
 
                                 <div className="grid grid-cols-2 gap-8">
@@ -449,9 +443,16 @@ const Portfolio = () => {
                                 {/* Links */}
                                 <div className="flex items-ceter gap-2">
                                     <div className="font-bold text-sm">View repo:</div>
-                                    <a href="https://github.com" className={`${textMuted} ${hoverColor} transition-all duration-300 hover:scale-125`}>
+                                    <a target='blank' href="https://github.com/Aileeeeee/mytoken-dapp" className={`${textMuted} ${hoverColor} transition-all duration-300 hover:scale-125`}>
                                         <FaGithub className="w-8 h-8" />
                                     </a>
+                                    <div className="flex items-ceter gap-2">
+                                        <div className="font-bold text-sm">View demo:</div>
+                                        <a target=' blank' href="https://mytoken-dapp.vercel.app/" className={`${textMuted} ${hoverColor} transition-all duration-300 hover:scale-125`}>
+                                            <FaLink className="w-8 h-8" />
+                                        </a>
+                                    </div>
+
                                 </div>
 
                             </div>
@@ -470,7 +471,8 @@ const Portfolio = () => {
                         {services.map((service, index) => (
                             <div key={index} className={`${bgCard} rounded-2xl p-10 hover:transform hover:scale-105 transition-all duration-300 ${border} border shadow-xl hover:shadow-2xl`}>
                                 <div className={`${textMuted} mb-6`}>{service.icon}</div>
-                                <h3 className="text-2xl font-bold mb-6">{service.title}</h3>
+                             
+                             l   <h3 className="text-2xl font-bold mb-6">{service.title}</h3>
                                 <p className={`${textSecondary} mb-8 leading-relaxed`}>{service.description}</p>
                                 <ul className="space-y-3">
                                     {service.features.map((feature, idx) => (
@@ -498,29 +500,6 @@ const Portfolio = () => {
                             to create secure, efficient smart contracts for your DApp.
                         </p>
 
-                        <div className="grid md:grid-cols-3 gap-8 mb-16">
-                            <div className="text-center">
-                                <div className={`w-20 h-20 ${isDarkMode ? 'bg-gray-800' : 'bg-gray-100'} rounded-full flex items-center justify-center mx-auto mb-6 shadow-xl`}>
-                                    <Mail className="w-10 h-10" />
-                                </div>
-                                <h3 className="font-bold mb-3 text-xl">Email</h3>
-                                <p className={`${textSecondary}`}>youremail@gmail.com</p>
-                            </div>
-                            <div className="text-center">
-                                <div className={`w-20 h-20 ${isDarkMode ? 'bg-gray-800' : 'bg-gray-100'} rounded-full flex items-center justify-center mx-auto mb-6 shadow-xl`}>
-                                    <FaGithub  className="w-10 h-10" />
-                                </div>
-                                <h3 className="font-bold mb-3 text-xl">GitHub</h3>
-                                <p className={`${textSecondary}`}>@yourhandle</p>
-                            </div>
-                            <div className="text-center">
-                                <div className={`w-20 h-20 ${isDarkMode ? 'bg-gray-800' : 'bg-gray-100'} rounded-full flex items-center justify-center mx-auto mb-6 shadow-xl`}>
-                                    <FaLinkedin className="w-10 h-10" />
-                                </div>
-                                <h3 className="font-bold mb-3 text-xl">LinkedIn</h3>
-                                <p className={`${textSecondary}`}>in/yourprofile</p>
-                            </div>
-                        </div>
 
                         <div className={`${bgCard} rounded-2xl p-10 ${border} border shadow-xl`}>
                             <h3 className="text-2xl font-bold mb-8">Start a Project</h3>
